@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+<style>
+body{
+    font-family: sans-serif;
+    background: linear-gradient(135deg,#2b2bff,#6ad3ff);
+    text-align:center;
+    color:white;
+    height:100vh;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+h1{
+    font-size:40px;
+}
+
+#gachaButton{
+    font-size:24px;
+    padding:15px 40px;
+    border:none;
+    border-radius:10px;
+    background:gold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+#gachaButton:hover{
+    transform:scale(1.1);
+}
+
+#result{
+    margin-top:40px;
+    font-size:28px;
+    min-height:80px;
+}
+
+.rare{
+    color:#00ffea;
+}
+
+.super{
+    color:#ff00ff;
+    font-weight:bold;
+}
+
+.ultra{
+    color:gold;
+    font-weight:bold;
+    text-shadow:0 0 10px gold;
+}
+
+.spin{
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 ガチャゲーム</h1>
+
+<button id="gachaButton">ガチャを引く！</button>
+
+<div id="result"></div>
+
+<script>
+
+const characters = [
+    {name:"スライム", rarity:"N"},
+    {name:"ゴブリン", rarity:"N"},
+    {name:"ナイト", rarity:"R"},
+    {name:"魔法使い", rarity:"R"},
+    {name:"ドラゴン", rarity:"SR"},
+    {name:"フェニックス", rarity:"SR"},
+    {name:"神龍", rarity:"UR"}
+];
+
+function getRandomCharacter(){
+
+    const r = Math.random();
+
+    if(r < 0.5){
+        return characters[Math.floor(Math.random()*2)];
+    }
+    else if(r < 0.8){
+        return characters[2 + Math.floor(Math.random()*2)];
+    }
+    else if(r < 0.95){
+        return characters[4 + Math.floor(Math.random()*2)];
+    }
+    else{
+        return characters[6];
+    }
+}
+
+document.getElementById("gachaButton").onclick = () => {
+
+    const resultDiv = document.getElementById("result");
+
+    resultDiv.innerHTML = "🔄 ガチャ演出中...";
+    resultDiv.classList.add("spin");
+
+    setTimeout(()=>{
+
+        resultDiv.classList.remove("spin");
+
+        const char = getRandomCharacter();
+
+        let className = "";
+
+        if(char.rarity==="R") className="rare";
+        if(char.rarity==="SR") className="super";
+        if(char.rarity==="UR") className="ultra";
+
+        resultDiv.innerHTML =
+        `<div class="${className}">
+        ${char.rarity} ★ ${char.name} をゲット！
+        </div>`;
+
+    },2000);
+
+}
+
+</script>
+
+</body>
+</html>
